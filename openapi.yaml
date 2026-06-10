@@ -1,0 +1,134 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "0.1.0",
+    "title": "SpatioTemporal Asset Catalog (STAC) API with AI Search",
+    "description": "Extension endpoint for natural-language search. The server translates a prompt into STAC query parameters, executes search, and returns native STAC responses.",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    }
+  },
+   "tags": [
+    {
+      "name": "AI Search",
+      "description": "Operations related to AI-assisted STAC search"
+    }
+  ],
+  "paths": {
+    "/ai-search": {
+      "get": {
+        "operationId": "aiSearch",
+        "summary": "Execute AI-assisted STAC search",
+        "description": "Accepts a natural-language prompt and optional target hint. 
+          The backend translates the request into STAC query arguments and executes
+          one of: item search, collection search, or both.",
+        "tags": [
+          "AI Search"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/prompt"
+          },
+          {
+            "$ref": "#/components/parameters/target_hint"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful search with native STAC response payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/fragments/itemcollection/openapi.yaml#components/schemas/ItemCollection"
+                    },
+                    {
+                      "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/ogcapi-features/openapi-features.yaml#components/schemas/Collections"
+                    },
+                  ]
+                },
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request input.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/core/common.yaml#components/schemas/exception"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/core/common.yaml#components/schemas/exception"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "AI provider translation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/core/common.yaml#components/schemas/exception"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "AI provider configuration missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/core/common.yaml#components/schemas/exception"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/core/common.yaml#components/schemas/exception"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "prompt": {
+        "name": "prompt",
+        "in": "query",
+        "description": "Natural-language search intent to translate into STAC queries.",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "target_hint": {
+        "name": "target_hint",
+        "in": "query",
+        "description": "Optional hint to guide the AI's translation (e.g. 'items', 'collections').",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": ["items", "collections"]
+        }
+      }
+    }
+  }
+}
