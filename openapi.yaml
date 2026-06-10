@@ -47,6 +47,9 @@
                     {
                       "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/ogcapi-features/openapi-features.yaml#components/schemas/Collections"
                     },
+                    {
+                      "$ref": "#/components/schemas/CombinedSearchResponse"
+                    }
                   ]
                 },
               }
@@ -128,6 +131,21 @@
           "type": "string",
           "enum": ["items", "collections"]
         }
+      }
+    },
+    "schemas": {
+      "CombinedSearchResponse": {
+        "type": "object",
+        "description": "Combined search response with both items and collections.",
+        "properties": {
+          "collections": {
+            "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/ogcapi-features/openapi-features.yaml#components/schemas/Collections"
+          },
+          "items": {
+            "$ref": "https://github.com/radiantearth/stac-api-spec/blob/release/v1.0.0/fragments/itemcollection/openapi.yaml#components/schemas/ItemCollection"
+          }
+        },
+        "required": ["collections", "items"]
       }
     }
   }
