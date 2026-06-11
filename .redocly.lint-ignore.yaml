@@ -1,0 +1,10 @@
+# This file instructs Redocly's linter to ignore the rules contained for specific parts of your API.
+# See https://redocly.com/docs/cli/ for more information.
+openapi.yaml:
+  no-server-example.com:
+    - '#/servers/0/url'
+  security-defined:
+    - '#/paths/~1ai-search/get'
+https://raw.githubusercontent.com/radiantearth/stac-api-spec/refs/heads/release/v1.0.0/core/commons.yaml:
+  no-invalid-schema-examples:
+    - '#/components/schemas/item/example/collection'
