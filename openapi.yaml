@@ -20,9 +20,9 @@
       "get": {
         "operationId": "aiSearch",
         "summary": "Execute AI-assisted STAC search",
-        "description": "Accepts a natural-language prompt and optional target hint. 
+        "description": "GET only. Accepts a natural-language prompt and optional target hint. 
           The backend translates the request into STAC query arguments and executes
-          one of: item search, collection search, or both.",
+          one of: item search, collection search, or both(when target_hint is omitted).",
         "tags": [
           "AI Search"
         ],
@@ -36,7 +36,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful search with native STAC response payload.",
+            "description": "Successful search with native STAC response payload. The response schema may be ItemCollection, Collections, or a combined response with both, depending on the target_hint parameter.",
             "content": {
               "application/json": {
                 "schema": {
