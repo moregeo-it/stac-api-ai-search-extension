@@ -43,9 +43,7 @@ paths:
             application/json:
               schema:
                 allOf:
-                  - oneOf:
-                    - $ref: '#/components/schemas/Collections'
-                    - $ref: '#/components/schemas/CombinedSearchResponse'
+                  - $ref: '#/components/schemas/Collections'
                   - $ref: '#/components/schemas/AiParameters'
             application/geo+json:
               schema:
@@ -55,13 +53,18 @@ paths:
                       - $ref: '#/components/schemas/CombinedSearchResponse'
                   - $ref: '#/components/schemas/AiParameters'
         '400':
-          description: Invalid request input.
+          description: >-
+            Invalid request input. Error codes: AI_SEARCH_PROMPT_EMPTY,
+            AI_SEARCH_PROMPT_TOO_LONG.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '429':
-          description: Rate limit exceeded.
+          description: >-
+            Rate limit exceeded. Error codes: AI_SEARCH_RATE_LIMITED (server
+            limit), AI_SEARCH_PROVIDER_RATE_LIMITED (upstream AI provider
+            limit).
           content:
             application/json:
               schema:
@@ -73,13 +76,17 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '502':
-          description: AI provider translation failure.
+          description: >-
+            AI provider translation failure. Error codes:
+            AI_SEARCH_TRANSLATION_FAILED, AI_SEARCH_TRANSLATION_TIMEOUT.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '503':
-          description: AI provider configuration missing or invalid.
+          description: >-
+            AI provider configuration missing or invalid. Error codes:
+            AI_SEARCH_PROVIDER_CONFIG_INVALID, AI_SEARCH_NOT_INSTALLED.
           content:
             application/json:
               schema:
@@ -120,8 +127,11 @@ components:
         - $ref: '#/components/schemas/AiParameters'
     AiParameters:
       type: object
-      description: >- 
-        Search parameters derived from AI translation, included in the response for transparency.
+      description: >-
+        Search parameters derived from AI translation, included in the
+        response for transparency. Always a single searchBody object (also
+        for combined responses); contains only AI-derived parameters that
+        were actually applied after user precedence.
       properties:
         parameters:
           $ref: 'https://raw.githubusercontent.com/radiantearth/stac-api-spec/refs/heads/release/v1.0.0/item-search/openapi.yaml#/components/schemas/searchBody'
